@@ -117,6 +117,11 @@ const privacy=pageText.get('privacyverklaring.html')||'';
 check(privacy.includes('uiterlijk 6 maanden na het laatste contact'), 'Privacy: doelbewaartermijn contactverzoeken ontbreekt');
 check(privacy.includes('moet daarom door ons handmatig gebeuren'), 'Privacy: handmatige verwijdering ontbreekt');
 check(privacy.includes('tijdelijk in beveiligde back-ups staan'), 'Privacy: bewaartermijn back-ups ontbreekt');
+for (const term of ['12 maanden zonder activiteit','90 dagen bewaring','in het algemeen 7 jaar','gerechtvaardigd belang','buiten de Europese Economische Ruimte','maximaal twee maanden','datalek','familielid','Google Apps Script','GitHub','Cloudflare','uitsluitend geautomatiseerde besluiten','geen medische gegevens']) {
+  check(privacy.toLowerCase().includes(term.toLowerCase()), 'Privacy: onderdeel ontbreekt: '+term);
+}
+check(contact.includes('Stuur geen medische gegevens, BSN, wachtwoorden of pincodes'), 'Contact: privacywaarschuwing ontbreekt');
+check(!privacy.includes('dan gebruiken wij ze alleen voor die klus'), 'Privacy: onjuiste uitzondering voor medische gegevens');
 check(existsSync(join(root, 'robots.txt')), 'robots.txt ontbreekt');
 check(existsSync(join(root, 'sitemap.xml')), 'sitemap.xml ontbreekt');
 if (existsSync(join(root, 'robots.txt'))) check(get('robots.txt').includes('Sitemap: https://buurthulpdeventer.com/sitemap.xml'), 'robots.txt verwijst niet naar sitemap');
